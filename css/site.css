@@ -513,22 +513,7 @@ ol, ul { list-style: none; }
 
 .work:hover::before { transform: scaleX(1); }
 
-/* Research: themes → works */
-
-/* wide screens: year | venue + title | summary */
-@media (min-width: 1200px) {
-    .works .work {
-        grid-template-columns: 48px minmax(0, 1.05fr) minmax(0, 0.95fr);
-        grid-template-rows: auto auto 1fr;
-        column-gap: 40px;
-        align-items: start;
-    }
-    .work > div { display: contents; }
-    .works .work > .logo { grid-row: 1 / span 3; }
-    .work .venue { grid-column: 2; grid-row: 1; }
-    .works .work h4 { grid-column: 2; grid-row: 2; }
-    .works .work-note { grid-column: 3; grid-row: 1 / span 3; margin-top: 0; padding-top: 1px; }
-}
+/* Research: one row per work — logo | venue, title, links */
 
 .theme-name {
     font-family: var(--serif);
@@ -570,7 +555,6 @@ ol, ul { list-style: none; }
     font-weight: 400;
     font-size: clamp(20px, 1.9vw, 23px);
     line-height: 1.3;
-    max-width: 34em;
 }
 
 .work h4 a {
@@ -580,13 +564,34 @@ ol, ul { list-style: none; }
 
 .work h4 a:hover { background-size: 100% 1px; }
 
-.work-note {
-    margin-top: 8px;
-    font-size: 16.5px;
-    line-height: 1.6;
-    color: var(--ink-2);
-    max-width: 44em;
+/* related materials: Website / Code / Paper / Hugging Face */
+.work-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-top: 12px;
 }
+
+.work-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 12px 0 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    background: rgba(5, 7, 15, 0.25);
+    transition: color .25s ease, border-color .25s ease, background-color .25s ease;
+}
+
+.work-links .fa { font-size: 14px; width: 14px; text-align: center; color: var(--ink-3); transition: color .25s ease; }
+.work-links img { width: 15px; height: 15px; display: block; }
+
+.work-links a:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.06); }
+.work-links a:hover .fa { color: var(--ink); }
 
 .more {
     grid-column: 2;
