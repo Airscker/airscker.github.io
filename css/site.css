@@ -549,6 +549,9 @@ ol, ul { list-style: none; }
 .venue.is-pending { color: var(--ink-3); }
 .venue.is-project { color: var(--accent-2); }
 
+/* accepted, not yet published: same line, quieter so it reads as a status */
+.venue-status { color: var(--ink-3); }
+
 .work h4 {
     margin-top: 7px;
     font-family: var(--serif);
